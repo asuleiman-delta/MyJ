@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+</helmet>
+<div style="font-family:'Instrument Sans',system-ui,sans-serif; display:flex; flex-direction:column; gap:14px">
+  <sc-if value="{{ confirmado }}" hint-placeholder-val="{{ false }}">
+    <div style="border:1px solid #C6DFD3; border-radius:16px; background:#F4F9F6; padding:20px; display:flex; flex-direction:column; gap:8px">
+      <span style="font-size:11.5px; font-weight:600; letter-spacing:0.1em; color:#0C4B34">HORA RESERVADA</span>
+      <span style="font-family:'Source Serif 4',Georgia,serif; font-size:22px; line-height:1.25; color:#101110">{{ resumen }}</span>
+      <span style="font-size:13px; line-height:1.55; color:#5B605A">Te escribimos por WhatsApp con el enlace de la videollamada.</span>
+      <button type="button" onClick="{{ cambiar }}" style="align-self:flex-start; margin-top:4px; background:transparent; border:0; padding:0; font-family:'Instrument Sans',system-ui,sans-serif; font-size:13.5px; color:#0E5F42; text-decoration:underline; text-underline-offset:3px; cursor:pointer" style-hover="color:#0A4630">Elegir otra hora</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ noConfirmado }}" hint-placeholder-val="{{ true }}">
+    <div style="border:1px solid #E4EAE6; border-radius:14px; background:#FBFCFB; padding:12px; display:flex; flex-direction:column; gap:9px">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+        <button type="button" onClick="{{ mesAnterior }}" aria-label="Mes anterior" style="width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #E0E5E1; border-radius:8px; background:#FFFFFF; color:#41453F; cursor:pointer" style-hover="border-color:#0E5F42; color:#0E5F42">
+          <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 7 10l5 5"></path></svg>
+        </button>
+        <span style="font-family:'Source Serif 4',Georgia,serif; font-size:16px; color:#101110; text-transform:capitalize">{{ mesLabel }}</span>
+        <button type="button" onClick="{{ mesSiguiente }}" aria-label="Mes siguiente" style="width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #E0E5E1; border-radius:8px; background:#FFFFFF; color:#41453F; cursor:pointer" style-hover="border-color:#0E5F42; color:#0E5F42">
+          <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"></path></svg>
+        </button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; font-size:10px; font-weight:600; letter-spacing:0.06em; color:#9AA09A; text-align:center">
+        <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px">
+        <sc-for list="{{ celdas }}" as="c" hint-placeholder-count="35">
+          <button type="button" onClick="{{ c.onClick }}" disabled="{{ c.disabled }}" style="{{ c.style }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <div style="height:1px; background:#EDF0EE"></div>
+      <sc-if value="{{ hayDia }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; flex-direction:column; gap:7px">
+          <span style="font-size:11px; font-weight:600; letter-spacing:0.06em; color:#0C4B34">BLOQUES DE 30 MIN · {{ diaLabel }}</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px">
+            <sc-for list="{{ horas }}" as="h" hint-placeholder-count="5">
+              <button type="button" onClick="{{ h.onClick }}" style="{{ h.style }}">{{ h.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ sinDia }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size:13px; line-height:1.55; color:#8A8F89">Elige un día hábil para ver los bloques disponibles.</span>
+      </sc-if>
+      <button type="button" onClick="{{ confirmar }}" disabled="{{ noListo }}" style="{{ estiloConfirmar }}">Confirmar esta hora</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:520}}">
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const HORAS = ["09:00","09:30","10:30","11:30","15:00","16:00","16:30"];
+const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+class Component extends DCLogic {
+  state = { offset: 0, dia: null, hora: null, confirmado: false };
+
+  celdaStyle(estado) {
+    const base = "height:29px; display:inline-flex; align-items:center; justify-content:center; border-radius:7px; font-family:'Instrument Sans',system-ui,sans-serif; font-size:12.5px; transition:background 0.18s ease, color 0.18s ease, border-color 0.18s ease;";
+    if (estado === "vacio") return base + " border:0; background:transparent; color:transparent; cursor:default;";
+    if (estado === "off") return base + " border:1px solid transparent; background:transparent; color:#C9CDC7; cursor:not-allowed;";
+    if (estado === "sel") return base + " border:1px solid #0E5F42; background:#0E5F42; color:#FFFFFF; font-weight:600; cursor:pointer; box-shadow:0 6px 16px rgba(14,95,66,0.24);";
+    if (estado === "hoy") return base + " border:1px solid #0E5F42; background:#FFFFFF; color:#0E5F42; font-weight:600; cursor:pointer;";
+    return base + " border:1px solid #E4EAE6; background:#FFFFFF; color:#22251F; cursor:pointer;";
+  }
+
+  renderVals() {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const isoHoy = iso(hoy);
+    const vista = new Date(hoy.getFullYear(), hoy.getMonth() + this.state.offset, 1);
+    const primerDia = (vista.getDay() + 6) % 7;
+    const total = new Date(vista.getFullYear(), vista.getMonth() + 1, 0).getDate();
+    const filas = Math.ceil((primerDia + total) / 7);
+
+    const celdas = [];
+    for (let i = 0; i < filas * 7; i++) {
+      const num = i - primerDia + 1;
+      if (num < 1 || num > total) {
+        celdas.push({ label: "", disabled: true, style: this.celdaStyle("vacio"), onClick: () => {} });
+        continue;
+      }
+      const fecha = new Date(vista.getFullYear(), vista.getMonth(), num);
+      const clave = iso(fecha);
+      const finDeSemana = fecha.getDay() === 0 || fecha.getDay() === 6;
+      const pasado = fecha < hoy;
+      const bloqueado = finDeSemana || pasado;
+      const estado = bloqueado ? "off" : this.state.dia === clave ? "sel" : clave === isoHoy ? "hoy" : "libre";
+      celdas.push({
+        label: String(num),
+        disabled: bloqueado,
+        style: this.celdaStyle(estado),
+        onClick: bloqueado ? () => {} : () => this.setState({ dia: clave, hora: null })
+      });
+    }
+
+    const dia = this.state.dia ? new Date(this.state.dia + "T00:00:00") : null;
+    const diaLabel = dia ? DIAS[dia.getDay()] + " " + dia.getDate() : "";
+    const horaBase = "border-radius:999px; padding:7px 11px; font-family:'Instrument Sans',system-ui,sans-serif; font-size:12.5px; cursor:pointer; transition:background 0.18s ease, color 0.18s ease, border-color 0.18s ease;";
+    const horas = HORAS.map(h => ({
+      label: h,
+      style: horaBase + (this.state.hora === h
+        ? " border:1px solid #0E5F42; background:#0E5F42; color:#FFFFFF; font-weight:600;"
+        : " border:1px solid #E4EAE6; background:#FFFFFF; color:#41453F;"),
+      onClick: () => this.setState({ hora: h })
+    }));
+
+    const listo = !!(this.state.dia && this.state.hora);
+    return {
+      mesLabel: MESES[vista.getMonth()] + " " + vista.getFullYear(),
+      celdas,
+      horas,
+      diaLabel,
+      hayDia: !!this.state.dia,
+      sinDia: !this.state.dia,
+      noListo: !listo,
+      estiloConfirmar: "margin-top:2px; border:0; border-radius:999px; padding:11px 18px; font-family:'Instrument Sans',system-ui,sans-serif; font-size:13.5px; font-weight:600; transition:background 0.2s ease;" + (listo
+        ? " background:#0E5F42; color:#FFFFFF; cursor:pointer;"
+        : " background:#EDF0EE; color:#A9AEA8; cursor:not-allowed;"),
+      confirmado: this.state.confirmado,
+      noConfirmado: !this.state.confirmado,
+      resumen: dia ? DIAS[dia.getDay()].charAt(0).toUpperCase() + DIAS[dia.getDay()].slice(1) + " " + dia.getDate() + " de " + MESES[dia.getMonth()] + ", " + this.state.hora + " h" : "",
+      confirmar: () => { if (listo) this.setState({ confirmado: true }); },
+      cambiar: () => this.setState({ confirmado: false, hora: null }),
+      mesAnterior: () => this.setState({ offset: Math.max(0, this.state.offset - 1) }),
+      mesSiguiente: () => this.setState({ offset: Math.min(3, this.state.offset + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>
