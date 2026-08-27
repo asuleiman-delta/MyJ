@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_ds/industry-5e022a0e-b71f-4223-b93c-179ce59a54f1/styles.css">
+<script src="_ds/industry-5e022a0e-b71f-4223-b93c-179ce59a54f1/_ds_bundle.js"></script>
+<style>
+  :root {
+    --color-bg: #F7F7F4; --color-surface: #FFFFFF; --color-text: #101110;
+    --color-accent: #0E5F42; --color-accent-2: #0E5F42;
+    --color-accent-100: #E7F1EC; --color-accent-200: #C6DFD3; --color-accent-300: #9BC9B4;
+    --color-accent-400: #4FAF83; --color-accent-500: #159E6B; --color-accent-600: #0E5F42;
+    --color-accent-700: #0C4B34; --color-accent-800: #0A3A28; --color-accent-900: #08281D;
+    --color-accent-2-100: #E7F1EC; --color-accent-2-200: #C6DFD3; --color-accent-2-300: #9BC9B4;
+    --color-accent-2-400: #4FAF83; --color-accent-2-500: #159E6B; --color-accent-2-600: #0E5F42;
+    --color-accent-2-700: #0C4B34; --color-accent-2-800: #0A3A28; --color-accent-2-900: #08281D;
+    --font-heading: "Source Serif 4", Georgia, serif; --font-heading-weight: 500;
+    --font-body: "Instrument Sans", system-ui, sans-serif;
+    --radius-sm: 8px; --radius-md: 10px; --radius-lg: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F7F7F4; color: #101110; font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  p { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  a { color: #0E5F42; text-decoration: none; }
+  a:hover { color: #159E6B; }
+  ::selection { background: #C6DFD3; }
+  @keyframes mjFloatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes mjFloatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
+  @media (min-width: 1200px) { #mj-hero-cards { margin-top: clamp(-170px,-11vw,-90px) !important; } }
+  @media (max-width: 700px) { .mj-float-card { width: min(32%,90px) !important; padding: 7px !important; gap: 4px !important; border-radius: 12px !important; } .mj-float-card span { font-size: 7px !important; } .mj-float-card span[style*="Source Serif"] { font-size: 14px !important; } }
+  @media (max-width: 700px) { .mj-badge-plan { position: static !important; align-self: flex-start; } }
+  @media (max-width: 900px) { .mj-grid3 { grid-template-columns: repeat(2,minmax(0,1fr)) !important; grid-auto-rows: auto !important; } .mj-grid3 > * { grid-column: auto !important; } }
+  @media (max-width: 620px) { .mj-grid3 { grid-template-columns: 1fr !important; } }
+  @media (max-width: 760px) { .mj-header { flex-direction: column; text-align: center; gap: 10px; padding-top: 12px; padding-bottom: 12px; } .mj-header > a:first-child { flex-direction: row; justify-content: center; } .mj-header > a:first-child img { height: 44px !important; } .mj-header > a:first-child span { font-size: 16px !important; } .mj-header nav { justify-content: center; gap: 14px; row-gap: 10px; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .mj-reveal { opacity: 0; transform: translateY(20px); will-change: opacity, transform; }
+  .mj-reveal.mj-in { opacity: 1; transform: none; transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22,0.7,0.2,1); }
+  .mj-hover { transition: transform 0.35s cubic-bezier(0.22,0.7,0.2,1), box-shadow 0.35s ease, border-color 0.35s ease; }
+  .mj-hover:hover { transform: translateY(-6px); }
+  .mj-hover-dark:hover { border-color: rgba(56,196,141,0.45) !important; box-shadow: 0 0 0 1px rgba(56,196,141,0.22), 0 0 46px rgba(56,196,141,0.20), 0 18px 40px rgba(21,158,107,0.14) !important; }
+  .mj-hover-light:hover { box-shadow: 0 0 0 1px rgba(56,196,141,0.30), 0 0 34px rgba(56,196,141,0.28), 0 14px 30px rgba(21,158,107,0.14) !important; }
+  @media (prefers-reduced-motion: reduce) { .mj-reveal { opacity: 1 !important; transform: none !important; } .mj-hover:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { [style*="mjFloat"] { animation: none !important; } }
+</style>
+</helmet>
+
+<div style="background:#F7F7F4; color:#101110; font-family:'Instrument Sans',system-ui,sans-serif; overflow-x:hidden">
+
+  <header data-screen-label="Nav" style="position:sticky; top:0; z-index:30; background:rgba(255,255,255,0.93); backdrop-filter:blur(10px); border-bottom:1px solid #E4E4DF">
+    <div class="mj-header" style="max-width:1280px; margin:0 auto; padding:12px clamp(20px,4vw,44px); display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap">
+      <a href="#top" style="display:flex; align-items:center; gap:12px">
+        <img src="assets/logo-mj.png" alt="M&amp;J Contabilidad y Finanzas" style="height:56px; width:auto; display:block; mix-blend-mode:multiply">
+        <span style="font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:19px; line-height:1.2; color:#22251F">M&amp;J Contabilidades<br>y Finanzas</span>
+      </a>
+      <nav style="display:flex; align-items:center; gap:clamp(14px,2vw,30px); flex-wrap:wrap; font-size:14.5px; font-weight:500; color:#41453F">
+        <a href="#nosotros" style="color:#41453F" style-hover="color:#0E5F42">Nosotros</a>
+        <a href="#servicios" style="color:#41453F" style-hover="color:#0E5F42">Servicios</a>
+        <a href="#planes" style="color:#41453F" style-hover="color:#0E5F42">Planes</a>
+        <a href="#beneficios" style="color:#41453F" style-hover="color:#0E5F42">Beneficios</a>
+        <a href="#contacto" style="display:inline-flex; align-items:center; gap:8px; background:#0E5F42; color:#FFFFFF; padding:12px 20px; border-radius:999px; font-size:14.5px; font-weight:600" style-hover="background:#0A4630; color:#FFFFFF">Agenda tu diagnóstico <span style="font-size:1.1em; line-height:1">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" data-screen-label="Hero" style="background:#0B0C0B; color:#FFFFFF; position:relative; overflow:hidden">
+    <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 8% 0%, rgba(21,158,107,0.22) 0%, rgba(11,12,11,0) 58%), radial-gradient(70% 55% at 78% 88%, rgba(21,158,107,0.16) 0%, rgba(11,12,11,0) 70%); pointer-events:none"></div>
+    <div style="position:absolute; inset:0; background:radial-gradient(55% 40% at 92% 14%, rgba(56,196,141,0.10) 0%, rgba(11,12,11,0) 72%), radial-gradient(40% 30% at 30% 92%, rgba(21,158,107,0.10) 0%, rgba(11,12,11,0) 75%), linear-gradient(180deg,rgba(11,12,11,0.35) 0%,rgba(11,12,11,0) 30%,rgba(11,12,11,0) 80%,#0B0C0B 100%); pointer-events:none"></div>
+    <div style="position:relative; max-width:1280px; margin:0 auto; padding:clamp(44px,6vw,88px) clamp(20px,4vw,44px) clamp(28px,3vw,44px); display:flex; flex-wrap:wrap; gap:clamp(32px,4vw,64px); align-items:flex-start">
+
+      <div style="flex:1 1 480px; min-width:300px; display:flex; flex-direction:column; gap:26px; align-items:flex-start">
+        <span style="display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:7px 15px; font-size:12.5px; font-weight:500; letter-spacing:0.04em; color:#D6DBD6; white-space:nowrap">
+          <span style="width:7px; height:7px; border-radius:50%; background:#38C48D; display:block"></span>
+          CONTABILIDAD · TRIBUTARIA · FINANZAS
+        </span>
+        <h1 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(40px,5.2vw,72px); line-height:1.06; letter-spacing:-0.015em; color:#FFFFFF">Tu contabilidad<br>en orden,<br><em style="font-style:italic; white-space:nowrap; display:inline-block; background-image:linear-gradient(#38C48D,#38C48D); background-repeat:no-repeat; background-size:100% 3px; background-position:0 100%; padding-bottom:6px">tu cabeza tranquila.</em></h1>
+        <p style="margin:0; max-width:64ch; font-size:clamp(16.5px,1.35vw,19.5px); line-height:1.62; color:#B9BFB9">Equipo contable de pymes y empresas en Chile: cumplimiento<br>ante el SII y orden financiero.</p>
+        <img src="assets/hero-photo.png" alt="Melisa Cortes y Javier Galdames revisando información en una tablet" style="display:block; width:100%; max-width:600px; height:auto; margin-top:10px; border-radius:22px">
+      </div>
+
+      <div id="agenda" style="flex:1 1 400px; min-width:300px; max-width:520px; display:flex; flex-direction:column; gap:20px">
+      <div style="background:#FFFFFF; color:#101110; border-radius:22px; padding:clamp(26px,2.6vw,36px); box-shadow:0 30px 70px rgba(0,0,0,0.42)">
+        <sc-if value="{{ enviado }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; flex-direction:column; gap:18px">
+            <span style="display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:#E7F1EC; color:#0C4B34; border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:600; letter-spacing:0.04em">PASO 2 DE 2</span>
+            <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:30px; line-height:1.12">Elige el horario que te acomode</h2>
+            <p style="margin:0; font-size:15.5px; line-height:1.65; color:#5B605A">Recibimos tus datos. Selecciona un bloque de 30 minutos y te confirmamos por WhatsApp. La reunión es por videollamada, o presencial si estás en Ñuble o Biobío.</p>
+            <div style="border:1px dashed #C6DFD3; border-radius:14px; background:#F4F9F6; padding:26px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center">
+              <span style="font-size:14px; font-weight:600; color:#0C4B34">Aquí se embebe el calendario de agendamiento</span>
+              <span style="font-size:13px; line-height:1.55; color:#6B706A; max-width:38ch">Widget del sitio del cliente. Si el proveedor no permite embeberlo, el botón lleva al calendario externo con UTMs.</span>
+            </div>
+            <a href="{{ urlAgenda }}" style="display:inline-flex; align-items:center; justify-content:center; background:#0E5F42; color:#FFFFFF; padding:16px 26px; border-radius:999px; font-size:15.5px; font-weight:600" style-hover="background:#0A4630; color:#FFFFFF">Ver horarios disponibles <span style="font-size:1.1em; line-height:1">→</span></a>
+            <button type="button" onClick="{{ reiniciar }}" style="background:transparent; border:0; padding:0; align-self:center; font-size:14px; color:#6B706A; font-family:'Instrument Sans',system-ui,sans-serif; cursor:pointer" style-hover="color:#0E5F42">Corregir mis datos</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noEnviado }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ onSubmit }}" style="display:flex; flex-direction:column; gap:18px">
+            <div style="display:flex; flex-direction:column; gap:7px">
+              <span style="font-size:12.5px; font-weight:600; letter-spacing:0.06em; color:#0C4B34">PASO 1 DE 2</span>
+              <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(26px,2.4vw,32px); line-height:1.1">Agenda tu reunión gratuita</h2>
+              <p style="margin:0; font-size:14.5px; line-height:1.6; color:#5B605A">Cuéntanos lo esencial y en el mismo paso eliges tu horario. Sin costo y sin compromiso.</p>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px">
+              <div style="grid-column:1 / -1; display:flex; flex-direction:column; gap:6px">
+                <label for="mj-nombre" style="font-size:13px; font-weight:600; color:#41453F">Nombre y apellido</label>
+                <input id="mj-nombre" name="nombre" type="text" required="required" placeholder="Cómo te llamas" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+              </div>
+              <div style="grid-column:1 / -1; display:flex; flex-direction:column; gap:6px">
+                <label for="mj-empresa" style="font-size:13px; font-weight:600; color:#41453F">Empresa</label>
+                <input id="mj-empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+                <label style="display:flex; align-items:center; gap:9px; font-size:14px; color:#5B605A; cursor:pointer; padding-top:2px">
+                  <input type="checkbox" name="sinFormalizar" style="width:16px; height:16px; accent-color:#0E5F42">
+                  Aún no estoy formalizado
+                </label>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px">
+                <label for="mj-email" style="font-size:13px; font-weight:600; color:#41453F">Email</label>
+                <input id="mj-email" name="email" type="email" required="required" placeholder="tu@correo.cl" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px">
+                <label for="mj-whatsapp" style="font-size:13px; font-weight:600; color:#41453F">WhatsApp</label>
+                <input id="mj-whatsapp" name="whatsapp" type="tel" required="required" placeholder="+56 9 ..." style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+              </div>
+              <sc-if value="{{ camposCalificadores }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex; flex-direction:column; gap:6px">
+                  <label for="mj-rubro" style="font-size:13px; font-weight:600; color:#41453F">Rubro</label>
+                  <select id="mj-rubro" name="rubro" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+                    <option value="">Selecciona</option>
+                    <option value="comercio">Comercio</option>
+                    <option value="servicios">Servicios profesionales</option>
+                    <option value="construccion">Construcción</option>
+                    <option value="transporte">Transporte</option>
+                    <option value="agricola">Agrícola o agroindustria</option>
+                    <option value="salud">Salud</option>
+                    <option value="otro">Otro</option>
+                  </select>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px">
+                  <label for="mj-trab" style="font-size:13px; font-weight:600; color:#41453F">Trabajadores en planilla</label>
+                  <select id="mj-trab" name="trabajadores" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+                    <option value="">Selecciona</option>
+                    <option value="0">Ninguno todavía</option>
+                    <option value="1-5">1 a 5</option>
+                    <option value="6-15">6 a 15</option>
+                    <option value="16-50">16 a 50</option>
+                    <option value="50+">Más de 50</option>
+                  </select>
+                </div>
+              </sc-if>
+            </div>
+            <button type="submit" style="background:#0E5F42; color:#FFFFFF; border:0; border-radius:999px; padding:17px 24px; font-size:15.5px; font-weight:600; font-family:'Instrument Sans',system-ui,sans-serif; cursor:pointer" style-hover="background:#0A4630">{{ textoCTA }}</button>
+            <p style="margin:0; font-size:12.5px; line-height:1.6; color:#8A8F89">Al enviar verás de inmediato los horarios disponibles. No cotizamos por aquí: primero conversamos para entender tu empresa.</p>
+          </form>
+        </sc-if>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap">
+        <div style="display:flex; align-items:center">
+          <img src="assets/avatar-melisa.png" alt="Melisa Cortes" style="width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center top; background:#E7F1EC; border:2px solid #0B0C0B">
+          <img src="assets/avatar-javier.png" alt="Javier Galdames" style="width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center top; background:#E7F1EC; border:2px solid #0B0C0B; margin-left:-12px">
+        </div>
+        <span style="font-size:14.5px; line-height:1.5; color:#9AA09A">Te atienden Melisa Cortes y Javier Galdames,<br>socios de M&amp;J.</span>
+      </div>
+      </div>
+    </div>
+
+    <div id="mj-hero-cards" style="position:relative; z-index:2; max-width:1280px; margin:clamp(40px,5vw,72px) auto 0; padding:0 clamp(20px,4vw,44px) clamp(44px,5vw,72px); display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:clamp(16px,1.8vw,22px)">
+      <article style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.025) 62%, rgba(21,158,107,0.07) 100%); border:1px solid rgba(255,255,255,0.16); border-radius:20px; backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); padding:clamp(24px,2.3vw,30px); display:flex; flex-direction:column; gap:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.06)">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:14px; background:linear-gradient(150deg, rgba(56,196,141,0.42) 0%, rgba(56,196,141,0.12) 100%); border:1px solid rgba(56,196,141,0.42); color:#8FE8C2; font-size:14.5px; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 16px rgba(21,158,107,0.25)">01</span>
+        <h3 style="margin:0; font-size:18px; font-weight:600; line-height:1.3; color:#FFFFFF">Un solo equipo para todo</h3>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#AEB4AE">Contabilidad, remuneraciones, tesorería y control de gestión sin coordinar proveedores distintos.</p>
+      </article>
+      <article style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.025) 62%, rgba(21,158,107,0.07) 100%); border:1px solid rgba(255,255,255,0.16); border-radius:20px; backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); padding:clamp(24px,2.3vw,30px); display:flex; flex-direction:column; gap:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.06)">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:14px; background:linear-gradient(150deg, rgba(56,196,141,0.42) 0%, rgba(56,196,141,0.12) 100%); border:1px solid rgba(56,196,141,0.42); color:#8FE8C2; font-size:14.5px; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 16px rgba(21,158,107,0.25)">02</span>
+        <h3 style="margin:0; font-size:18px; font-weight:600; line-height:1.3; color:#FFFFFF">Hablas directo con los socios</h3>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#AEB4AE">No con un ejecutivo distinto cada vez: quien revisa tus números es quien te responde.</p>
+      </article>
+      <article style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.025) 62%, rgba(21,158,107,0.07) 100%); border:1px solid rgba(255,255,255,0.16); border-radius:20px; backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); padding:clamp(24px,2.3vw,30px); display:flex; flex-direction:column; gap:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.06)">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:14px; background:linear-gradient(150deg, rgba(56,196,141,0.42) 0%, rgba(56,196,141,0.12) 100%); border:1px solid rgba(56,196,141,0.42); color:#8FE8C2; font-size:14.5px; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 16px rgba(21,158,107,0.25)">03</span>
+        <h3 style="margin:0; font-size:18px; font-weight:600; line-height:1.3; color:#FFFFFF">Formalización desde cero</h3>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#AEB4AE">Si hoy boleteas, te acompañamos a dar el salto y quedar operando como empresa.</p>
+      </article>
+    </div>
+  </section>
+
+  <section data-screen-label="Marquesina" style="background:#0C4B34; color:#FFFFFF">
+    <div style="max-width:1280px; margin:0 auto; padding:22px clamp(20px,4vw,44px); display:flex; flex-wrap:wrap; gap:clamp(16px,3vw,40px); align-items:center; justify-content:space-between; font-size:14.5px; letter-spacing:0.02em; color:#A9C8B9">
+      <span>Cumplimiento SII</span>
+      <span>Remuneraciones y Previred</span>
+      <span>Control de gestión</span>
+      <span>Constitución de empresas</span>
+      <span>Operación Renta F.22</span>
+    </div>
+  </section>
+
+  <section id="nosotros" data-screen-label="Nosotros" style="max-width:1280px; margin:0 auto; padding:clamp(56px,7vw,104px) clamp(20px,4vw,44px); display:flex; flex-wrap:wrap; gap:clamp(32px,5vw,72px); align-items:center">
+    <div style="flex:1 1 380px; min-width:300px; position:relative">
+      <img src="assets/nosotros-duo.png" alt="Javier Galdames y Melisa Cortes revisando información financiera" style="display:block; width:100%; height:auto">
+      <div class="mj-float-card" style="position:absolute; left:-3%; top:16%; width:min(40%,152px); background:rgba(16,17,16,0.62); backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); color:#FFFFFF; border:1px solid rgba(255,255,255,0.16); border-radius:18px; padding:13px 13px 12px; box-shadow:0 18px 40px rgba(16,17,16,0.22); display:flex; flex-direction:column; gap:8px; animation:mjFloatA 7s ease-in-out infinite">
+        <span style="font-size:9.5px; letter-spacing:0.14em; color:#B9BEB8">CUMPLIMIENTO</span>
+        <svg viewBox="0 0 140 44" style="display:block; width:100%; height:auto" aria-hidden="true">
+          <path d="M2 36 C 20 34, 26 20, 44 22 S 70 34, 86 20 S 116 6, 138 9" fill="none" stroke="#38C48D" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M2 36 C 20 34, 26 20, 44 22 S 70 34, 86 20 S 116 6, 138 9 L138 44 L2 44 Z" fill="#38C48D" opacity="0.14"></path>
+          <circle cx="86" cy="20" r="4.5" fill="#FFFFFF"></circle>
+        </svg>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px">
+          <span style="font-family:'Source Serif 4',Georgia,serif; font-size:25px; line-height:1">100%</span>
+          <span style="font-size:9.5px; color:#38C48D; background:rgba(56,196,141,0.16); border-radius:999px; padding:3px 8px">Al día</span>
+        </div>
+      </div>
+      <div class="mj-float-card" style="position:absolute; right:-7%; bottom:12%; width:min(36%,140px); background:rgba(255,255,255,0.62); backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); color:#101110; border:1px solid rgba(255,255,255,0.9); border-radius:18px; padding:13px; box-shadow:0 18px 40px rgba(16,17,16,0.12); display:flex; flex-direction:column; gap:7px; animation:mjFloatB 8.5s ease-in-out infinite 0.8s">
+        <span style="font-size:9.5px; letter-spacing:0.14em; color:#8A8F89">REPORTES</span>
+        <span style="font-family:'Source Serif 4',Georgia,serif; font-size:25px; line-height:1; color:#0E5F42">12/año</span>
+        <div style="display:flex; align-items:flex-end; gap:4px; height:28px">
+          <span style="flex:1; height:38%; background:rgba(14,95,66,0.16); border-radius:3px"></span>
+          <span style="flex:1; height:58%; background:rgba(14,95,66,0.16); border-radius:3px"></span>
+          <span style="flex:1; height:46%; background:rgba(14,95,66,0.16); border-radius:3px"></span>
+          <span style="flex:1; height:76%; background:#0E5F42; border-radius:3px"></span>
+          <span style="flex:1; height:100%; background:#0E5F42; border-radius:3px"></span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 420px; min-width:320px; display:flex; flex-direction:column; gap:22px; align-items:flex-start">
+      <span style="font-size:12.5px; font-weight:600; letter-spacing:0.14em; color:#0E5F42">SOBRE NOSOTROS</span>
+      <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(32px,3.6vw,50px); line-height:1.08">Confianza, claridad y cumplimiento</h2>
+      <p style="margin:0; font-size:17px; line-height:1.7; color:#4B504A">En M&amp;J Contabilidades y Finanzas brindamos soluciones contables, financieras y tributarias a empresas que buscan confianza, claridad y cumplimiento.</p>
+      <p style="margin:0; font-size:17px; line-height:1.7; color:#4B504A">Nos diferenciamos por un acompañamiento cercano, comunicación permanente y un enfoque personalizado que permite a cada cliente tomar decisiones informadas y estratégicas para el crecimiento de su negocio.</p>
+      <p style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:26px; line-height:1.3; color:#0C4B34">“Tu apoyo administrativo”</p>
+      <div style="display:flex; flex-wrap:wrap; gap:20px; padding-top:6px; width:100%">
+        <div style="flex:1 1 260px; min-width:0; display:flex; align-items:center; gap:12px">
+          <img src="assets/avatar-javier.png" alt="Javier Galdames, socio fundador" style="flex:0 0 auto; width:60px; height:60px; border-radius:50%; object-fit:cover; object-position:center top; background:#E7F1EC">
+          <div style="display:flex; flex-direction:column; gap:3px">
+            <span style="font-size:15.5px; font-weight:600">Javier Galdames</span>
+            <span style="font-size:13.5px; color:#6B706A">Socio · Contabilidad y tributaria</span>
+          </div>
+        </div>
+        <div style="flex:1 1 260px; min-width:0; display:flex; align-items:center; gap:12px">
+          <img src="assets/avatar-melisa.png" alt="Melisa Cortes, socia fundadora" style="flex:0 0 auto; width:60px; height:60px; border-radius:50%; object-fit:cover; object-position:center top; background:#E7F1EC">
+          <div style="display:flex; flex-direction:column; gap:3px">
+            <span style="font-size:15.5px; font-weight:600">Melisa Cortes</span>
+            <span style="font-size:13.5px; color:#6B706A">Socia · Finanzas y remuneraciones</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" data-screen-label="Servicios" style="background:#FFFFFF; border-top:1px solid #EAEAE5; border-bottom:1px solid #EAEAE5">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(56px,7vw,104px) clamp(20px,4vw,44px); display:flex; flex-direction:column; gap:clamp(32px,4vw,52px)">
+      <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end; justify-content:space-between">
+        <div style="display:flex; flex-direction:column; gap:14px; max-width:640px">
+          <span style="font-size:12.5px; font-weight:600; letter-spacing:0.14em; color:#0E5F42">NUESTROS SERVICIOS</span>
+          <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(32px,3.6vw,50px); line-height:1.08">Cuatro frentes, un solo interlocutor</h2>
+        </div>
+        <a href="#contacto" style="font-size:15px; font-weight:600; border-bottom:1.5px solid #0E5F42; padding-bottom:4px">Ver qué necesita tu empresa →</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(16px,1.8vw,22px)">
+        <article style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.8vw,36px); display:flex; flex-direction:column; gap:13px">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:14.5px; font-weight:700; margin-bottom:4px; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 6px 14px rgba(14,95,66,0.10)">01</span>
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:26px; line-height:1.15">Contabilidad</h3>
+          <p style="margin:0; font-size:15.5px; line-height:1.68; color:#5B605A">Registro oportuno y preciso de todas las operaciones, libros contables obligatorios al día, análisis y depuración de cuentas, conciliaciones bancarias periódicas y estados financieros claros y confiables.</p>
+        </article>
+        <article style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.8vw,36px); display:flex; flex-direction:column; gap:13px">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:14.5px; font-weight:700; margin-bottom:4px; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 6px 14px rgba(14,95,66,0.10)">02</span>
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:26px; line-height:1.15">Tributaria</h3>
+          <p style="margin:0; font-size:15.5px; line-height:1.68; color:#5B605A">Planificación y optimización tributaria ante el SII: declaraciones de IVA y Renta, análisis de la carga impositiva, atención de fiscalizaciones e inicio de actividades, modificaciones y término de giro.</p>
+        </article>
+        <article style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.8vw,36px); display:flex; flex-direction:column; gap:13px">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:14.5px; font-weight:700; margin-bottom:4px; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 6px 14px rgba(14,95,66,0.10)">03</span>
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:26px; line-height:1.15">Finanzas y control de gestión</h3>
+          <p style="margin:0; font-size:15.5px; line-height:1.68; color:#5B605A">Análisis financiero profundo, presupuestos y flujos de caja con seguimiento, KPIs, reportes gerenciales y evaluación de costos y márgenes para sostener la rentabilidad.</p>
+        </article>
+        <article style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.8vw,36px); display:flex; flex-direction:column; gap:13px">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:14.5px; font-weight:700; margin-bottom:4px; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 6px 14px rgba(14,95,66,0.10)">04</span>
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:26px; line-height:1.15">Remuneraciones</h3>
+          <p style="margin:0; font-size:15.5px; line-height:1.68; color:#5B605A">Cálculo preciso de sueldos, liquidaciones, horas extra, comisiones y finiquitos, más la declaración de cotizaciones previsionales e impuestos asociados según la normativa vigente.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="planes" data-screen-label="Planes" style="max-width:1280px; margin:0 auto; padding:clamp(56px,7vw,104px) clamp(20px,4vw,44px); display:flex; flex-direction:column; gap:clamp(28px,4vw,48px)">
+    <div style="display:flex; flex-direction:column; gap:16px; max-width:680px">
+      <span style="font-size:12.5px; font-weight:600; letter-spacing:0.14em; color:#0E5F42">PLANES</span>
+      <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(32px,3.6vw,50px); line-height:1.08">Un plan para cada etapa de tu empresa</h2>
+      <p style="margin:0; font-size:17px; line-height:1.7; color:#4B504A">Contabilidad simplificada o completa, con cumplimiento tributario ante el SII y acompañamiento permanente.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:clamp(18px,2vw,24px); align-items:stretch">
+      <article style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.8vw,36px); display:flex; flex-direction:column; gap:20px; position:relative; overflow:hidden">
+        <div style="display:flex; flex-direction:column; gap:9px">
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:28px; line-height:1.12; color:#101110; max-width:15ch">Plan Emprendedor</h3>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#6B706A">Contabilidad para emprendedores y profesionales independientes que inician actividades y necesitan cumplir correctamente ante el SII.</p>
+        </div>
+        <sc-if value="{{ mostrarPrecios }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; align-items:baseline; gap:9px; padding:18px 0; border-top:1px solid #EAEAE5; border-bottom:1px solid #EAEAE5">
+            <span style="font-size:14.5px; color:#6B706A">Desde</span>
+            <span style="font-family:'Source Serif 4',Georgia,serif; font-size:42px; line-height:1; color:#101110">UF 1</span>
+            <span style="font-size:14px; color:#6B706A">/ mes</span>
+          </div>
+        </sc-if>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:11px; font-size:15px; line-height:1.55; color:#4B504A">
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Contabilidad simplificada</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Confección y declaración de impuestos mensuales F.29</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Libro de compras y ventas (clasificación en SII)</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Acuse recibo de facturas de compra en SII</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Balance General anual</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Apoyo en emisión de documentos electrónicos</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Recordatorios de pagos mensuales</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Consultas generales vía WhatsApp</li>
+        </ul>
+        <p style="margin:0; font-size:13px; line-height:1.6; color:#8A8F89; border-top:1px solid #F0F0EC; padding-top:14px">Operación Renta (F.22): servicio anual, no incluido en el plan contable mensual.</p>
+        <a href="#contacto" style="margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #C9CAC4; color:#101110; padding:14px 24px; border-radius:999px; font-size:15px; font-weight:600" style-hover="background:#101110; color:#FFFFFF; border-color:#101110">Cotizar este plan</a>
+      </article>
+      <article style="background:#0B0C0B; color:#FFFFFF; border:1px solid #0B0C0B; border-radius:18px; box-shadow:0 24px 50px rgba(0,0,0,0.22); padding:clamp(26px,2.8vw,36px); display:flex; flex-direction:column; gap:20px; position:relative; overflow:hidden">
+        <span class="mj-badge-plan" style="position:absolute; top:18px; right:18px; background:#159E6B; color:#08281D; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.1em; padding:6px 12px">MÁS ELEGIDO</span>
+        <div style="display:flex; flex-direction:column; gap:9px">
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:28px; line-height:1.12; color:#FFFFFF; max-width:15ch">Plan Pyme Activa</h3>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#9AA09A">Contabilidad mensual completa y asesoría tributaria continua para pymes con movimiento.</p>
+        </div>
+        <sc-if value="{{ mostrarPrecios }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; align-items:baseline; gap:9px; padding:18px 0; border-top:1px solid rgba(255,255,255,0.16); border-bottom:1px solid rgba(255,255,255,0.16)">
+            <span style="font-size:14.5px; color:#9AA09A">Desde</span>
+            <span style="font-family:'Source Serif 4',Georgia,serif; font-size:42px; line-height:1; color:#FFFFFF">UF 2,5</span>
+            <span style="font-size:14px; color:#9AA09A">/ mes</span>
+          </div>
+        </sc-if>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:11px; font-size:15px; line-height:1.55; color:#DDE2DD">
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Contabilidad completa</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Impuestos mensuales F.29 y libro de compras y ventas</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Emisión de documentos tributarios (hasta 5 por mes)</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Balance General anual y conciliación bancaria</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Contratación hasta 2 trabajadores y anexo de trabajo</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Liquidaciones de sueldo y libro de remuneraciones</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Carga en Previred de cotizaciones mensuales</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Recordatorios de pagos y consultas vía WhatsApp</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#38C48D; font-weight:700">—</span>Reunión mensual online de 30 minutos</li>
+        </ul>
+        <p style="margin:0; font-size:13px; line-height:1.6; color:#8A8F89; border-top:1px solid rgba(255,255,255,0.12); padding-top:14px">Operación Renta (F.22): servicio anual, no incluido. Trabajador adicional UF 0,5.</p>
+        <a href="#contacto" style="margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#159E6B; color:#08281D; padding:14px 24px; border-radius:999px; font-size:15px; font-weight:700" style-hover="background:#38C48D; color:#08281D">Cotizar este plan</a>
+      </article>
+      <article style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.8vw,36px); display:flex; flex-direction:column; gap:20px; position:relative; overflow:hidden">
+        <div style="display:flex; flex-direction:column; gap:9px">
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:28px; line-height:1.12; color:#101110; max-width:15ch">Plan Empresa Integral</h3>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#6B706A">Asesoría contable y financiera para empresas que buscan control, análisis y apoyo estratégico.</p>
+        </div>
+        <sc-if value="{{ mostrarPrecios }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; align-items:baseline; gap:9px; padding:18px 0; border-top:1px solid #EAEAE5; border-bottom:1px solid #EAEAE5">
+            <span style="font-size:14.5px; color:#6B706A">Desde</span>
+            <span style="font-family:'Source Serif 4',Georgia,serif; font-size:42px; line-height:1; color:#101110">UF 7</span>
+            <span style="font-size:14px; color:#6B706A">/ mes</span>
+          </div>
+        </sc-if>
+        <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:11px; font-size:15px; line-height:1.55; color:#4B504A">
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Contabilidad completa e impuestos mensuales F.29</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Emisión de documentos tributarios (hasta 10 por mes)</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Balance General y Estado de Resultados mensual</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Análisis financiero mensual</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Flujo de caja: confección y seguimiento mensual</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Conciliación bancaria</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Contratación hasta 5 trabajadores y anexo de trabajo</li>
+            <li style="display:flex; gap:11px; align-items:flex-start"><span style="color:#0E5F42; font-weight:700">—</span>Liquidaciones, libro de remuneraciones y Previred</li>
+        </ul>
+        <p style="margin:0; font-size:13px; line-height:1.6; color:#8A8F89; border-top:1px solid #F0F0EC; padding-top:14px">Operación Renta (F.22): servicio anual, no incluido. Trabajador adicional UF 0,5.</p>
+        <a href="#contacto" style="margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #C9CAC4; color:#101110; padding:14px 24px; border-radius:999px; font-size:15px; font-weight:600" style-hover="background:#101110; color:#FFFFFF; border-color:#101110">Cotizar este plan</a>
+      </article>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px; padding-top:clamp(16px,2vw,28px); border-top:1px solid #EAEAE5">
+      <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:clamp(24px,2.4vw,32px); line-height:1.12">Servicios contables y tributarios adicionales</h3>
+      <div class="mj-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,1.8vw,20px)">
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:24px; display:flex; flex-direction:column; gap:10px">
+          <h4 style="margin:0; font-size:16.5px; font-weight:600; line-height:1.3">Asesoría para emprendedores</h4>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#5B605A">Acompañamiento integral desde la constitución de la empresa hasta su formalización.</p>
+          <span style="margin-top:auto; padding-top:6px; font-family:'Source Serif 4',Georgia,serif; font-size:22px; color:#0E5F42">Desde UF 5</span>
+        </div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:24px; display:flex; flex-direction:column; gap:10px">
+          <h4 style="margin:0; font-size:16.5px; font-weight:600; line-height:1.3">Modificación de estatutos</h4>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#5B605A">Cambios de nombre, giro, domicilio, socios, capital o poderes de administración.</p>
+          <span style="margin-top:auto; padding-top:6px; font-family:'Source Serif 4',Georgia,serif; font-size:22px; color:#0E5F42">Desde UF 1,5</span>
+        </div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:24px; display:flex; flex-direction:column; gap:10px">
+          <h4 style="margin:0; font-size:16.5px; font-weight:600; line-height:1.3">Término de giro ante el SII</h4>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#5B605A">Aviso formal al Servicio de Impuestos Internos del término de actividades comerciales.</p>
+          <span style="margin-top:auto; padding-top:6px; font-family:'Source Serif 4',Georgia,serif; font-size:22px; color:#0E5F42">Desde UF 5</span>
+        </div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:24px; display:flex; flex-direction:column; gap:10px">
+          <h4 style="margin:0; font-size:16.5px; font-weight:600; line-height:1.3">Regularización contable y tributaria</h4>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#5B605A">Regularización de contabilidades, F.29, declaraciones juradas y F.22.</p>
+          <span style="margin-top:auto; padding-top:6px; font-family:'Source Serif 4',Georgia,serif; font-size:22px; color:#0E5F42">Según cada caso</span>
+        </div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:24px; display:flex; flex-direction:column; gap:10px">
+          <h4 style="margin:0; font-size:16.5px; font-weight:600; line-height:1.3">Finanzas empresariales</h4>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#5B605A">Flujo de caja, presupuestos, análisis financiero e indicadores de gestión.</p>
+          <span style="margin-top:auto; padding-top:6px; font-family:'Source Serif 4',Georgia,serif; font-size:22px; color:#0E5F42">Cotización por proyecto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Propuesta de valor" style="background:#0B0C0B; color:#FFFFFF">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(56px,7vw,104px) clamp(20px,4vw,44px); display:flex; flex-direction:column; gap:clamp(32px,4vw,48px)">
+      <div style="display:flex; flex-direction:column; gap:14px; max-width:640px">
+        <span style="font-size:12.5px; font-weight:600; letter-spacing:0.14em; color:#38C48D">PROPUESTA DE VALOR</span>
+        <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(32px,3.6vw,50px); line-height:1.08; color:#FFFFFF">Por qué las empresas nos externalizan su back office</h2>
+      </div>
+      <div class="mj-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:1fr; gap:clamp(16px,1.8vw,22px)">
+        <div style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.16); border-radius:20px; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.025) 62%, rgba(21,158,107,0.07) 100%); backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.06); padding:clamp(24px,2.3vw,30px); display:flex; flex-direction:column; gap:10px">
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:23px; line-height:1.2; color:#FFFFFF">Acompañamiento desde el primer día</h3>
+          <p style="margin:0; font-size:15px; line-height:1.65; color:#AEB4AE">Orientación y soluciones efectivas en todas las etapas.</p>
+        </div>
+        <div style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.16); border-radius:20px; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.025) 62%, rgba(21,158,107,0.07) 100%); backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.06); padding:clamp(24px,2.3vw,30px); display:flex; flex-direction:column; gap:10px">
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:23px; line-height:1.2; color:#FFFFFF">Eficiencia operativa</h3>
+          <p style="margin:0; font-size:15px; line-height:1.65; color:#AEB4AE">Externalización de tareas de back office para mayor productividad.</p>
+        </div>
+        <div style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.16); border-radius:20px; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.025) 62%, rgba(21,158,107,0.07) 100%); backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.06); padding:clamp(24px,2.3vw,30px); display:flex; flex-direction:column; gap:10px">
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:23px; line-height:1.2; color:#FFFFFF">Reducción de costos</h3>
+          <p style="margin:0; font-size:15px; line-height:1.65; color:#AEB4AE">Menor gasto en personal interno para tareas administrativas.</p>
+        </div>
+        <div style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.16); border-radius:20px; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.025) 62%, rgba(21,158,107,0.07) 100%); backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.06); padding:clamp(24px,2.3vw,30px); display:flex; flex-direction:column; gap:10px">
+          <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:23px; line-height:1.2; color:#FFFFFF">Precisión y cumplimiento</h3>
+          <p style="margin:0; font-size:15px; line-height:1.65; color:#AEB4AE">Experiencia en normativas y regulaciones vigentes en Chile.</p>
+        </div>
+        <div style-before="content:''; position:absolute; top:-40%; left:-15%; width:70%; height:110%; background:radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); transform:rotate(-18deg); pointer-events:none" style-after="content:''; position:absolute; top:0; left:12%; right:12%; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); pointer-events:none" style="position:relative; overflow:hidden; grid-column:span 2; border:1px solid rgba(56,196,141,0.42); border-radius:20px; background:linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0.03) 55%, rgba(21,158,107,0.30) 100%); backdrop-filter:blur(26px) saturate(1.45); -webkit-backdrop-filter:blur(26px) saturate(1.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.30), inset 1px 0 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 26px 40px -28px rgba(255,255,255,0.22), 0 26px 55px rgba(0,0,0,0.45), 0 0 0 1px rgba(56,196,141,0.16), 0 0 70px rgba(21,158,107,0.18); padding:clamp(24px,2.3vw,30px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px">
+          <div style="display:flex; flex-direction:column; gap:10px; min-width:260px; flex:1 1 320px">
+            <h3 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:27px; line-height:1.2; color:#FFFFFF">Apoyo continuo</h3>
+            <p style="margin:0; font-size:16px; line-height:1.65; color:#C6CCC6; max-width:52ch">Herramientas administrativas modernas para mejorar la gestión.</p>
+          </div>
+          <a href="#contacto" style="flex:0 0 auto; display:inline-flex; align-items:center; gap:10px; background:#159E6B; color:#FFFFFF; border-radius:999px; padding:14px 24px; font-size:15px; font-weight:600; box-shadow:0 14px 30px rgba(21,158,107,0.28)" style-hover="background:#0E5F42">
+            <span>Conversemos</span>
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11"></path><path d="M10.5 5.5 15 10l-4.5 4.5"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios" data-screen-label="Beneficios" style="max-width:1280px; margin:0 auto; padding:clamp(56px,7vw,104px) clamp(20px,4vw,44px); display:flex; flex-wrap:wrap; gap:clamp(32px,5vw,72px)">
+    <div style="flex:1 1 340px; min-width:280px; display:flex; flex-direction:column; gap:22px">
+      <span style="font-size:12.5px; font-weight:600; letter-spacing:0.14em; color:#0E5F42">NUESTRO ENFOQUE</span>
+      <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(30px,3.2vw,44px); line-height:1.1">Cómo trabajamos contigo</h2>
+      <ol style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:0">
+        <li style="display:flex; gap:18px; align-items:center; padding:18px 0; border-top:1px solid #EAEAE5"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:38px; border-radius:12px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:13.5px; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 5px 12px rgba(14,95,66,0.10)">01</span><span style="font-size:16.5px; line-height:1.55; color:#2A2C29">Diagnóstico inicial financiero y tributario</span></li>
+        <li style="display:flex; gap:18px; align-items:center; padding:18px 0; border-top:1px solid #EAEAE5"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:38px; border-radius:12px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:13.5px; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 5px 12px rgba(14,95,66,0.10)">02</span><span style="font-size:16.5px; line-height:1.55; color:#2A2C29">Organización y regularización contable</span></li>
+        <li style="display:flex; gap:18px; align-items:center; padding:18px 0; border-top:1px solid #EAEAE5"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:38px; border-radius:12px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:13.5px; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 5px 12px rgba(14,95,66,0.10)">03</span><span style="font-size:16.5px; line-height:1.55; color:#2A2C29">Implementación de control y reportes periódicos</span></li>
+        <li style="display:flex; gap:18px; align-items:center; padding:18px 0; border-top:1px solid #EAEAE5; border-bottom:1px solid #EAEAE5"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:38px; border-radius:12px; background:linear-gradient(150deg, #EDF6F1 0%, #D5EAE0 100%); border:1px solid rgba(255,255,255,0.9); color:#0E5F42; font-size:13.5px; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,1), 0 5px 12px rgba(14,95,66,0.10)">04</span><span style="font-size:16.5px; line-height:1.55; color:#2A2C29">Seguimiento continuo y asesoría estratégica</span></li>
+      </ol>
+    </div>
+    <div style="flex:1 1 380px; min-width:300px; display:flex; flex-direction:column; gap:22px">
+      <span style="font-size:12.5px; font-weight:600; letter-spacing:0.14em; color:#0E5F42">BENEFICIOS</span>
+      <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(30px,3.2vw,44px); line-height:1.1">Lo que gana tu empresa</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px">
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:22px; font-size:15.5px; line-height:1.55; color:#2A2C29; display:flex; align-items:flex-start; gap:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0E5F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Reducción de riesgos tributarios</span></div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:22px; font-size:15.5px; line-height:1.55; color:#2A2C29; display:flex; align-items:flex-start; gap:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0E5F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Mejor control financiero</span></div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:22px; font-size:15.5px; line-height:1.55; color:#2A2C29; display:flex; align-items:flex-start; gap:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0E5F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Información clara para decidir</span></div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:22px; font-size:15.5px; line-height:1.55; color:#2A2C29; display:flex; align-items:flex-start; gap:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0E5F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Orden administrativo</span></div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:22px; font-size:15.5px; line-height:1.55; color:#2A2C29; display:flex; align-items:flex-start; gap:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0E5F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Optimización de recursos</span></div>
+        <div style="background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:22px; font-size:15.5px; line-height:1.55; color:#2A2C29; display:flex; align-items:flex-start; gap:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0E5F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span>Tranquilidad y respaldo profesional</span></div>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ mostrarTestimonios }}" hint-placeholder-val="{{ true }}">
+  <section data-screen-label="Testimonios" style="background:#FFFFFF; border-top:1px solid #EAEAE5; border-bottom:1px solid #EAEAE5">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(56px,7vw,104px) clamp(20px,4vw,44px); display:flex; flex-direction:column; gap:clamp(28px,3vw,44px)">
+      <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:baseline; justify-content:space-between">
+        <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(30px,3.4vw,46px); line-height:1.1">Lo que dicen nuestros clientes</h2>
+        <span style="font-size:12px; font-weight:600; letter-spacing:0.06em; color:#8A8F89; border:1px dashed #C9CAC4; border-radius:8px; padding:8px 12px">PENDIENTE: TESTIMONIOS REALES DEL CLIENTE</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(18px,2vw,24px)">
+        <blockquote style="margin:0; background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.4vw,34px); display:flex; flex-direction:column; gap:14px">
+          <span aria-hidden="true" style="font-family:'Source Serif 4',Georgia,serif; font-size:56px; line-height:0.6; color:#0E5F42; height:34px">“</span>
+          <p style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-size:22px; line-height:1.42; color:#22251F">Dejamos de correr a fin de mes. Todo llega al SII a tiempo y sin sobresaltos.</p>
+          <footer style="font-size:14px; color:#6B706A">Carolina Ruiz · Gerenta, Áltura Servicios</footer>
+        </blockquote>
+        <blockquote style="margin:0; background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.4vw,34px); display:flex; flex-direction:column; gap:14px">
+          <span aria-hidden="true" style="font-family:'Source Serif 4',Georgia,serif; font-size:56px; line-height:0.6; color:#0E5F42; height:34px">“</span>
+          <p style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-size:22px; line-height:1.42; color:#22251F">Escribo por WhatsApp y me responden el mismo día. Se siente como tener un equipo interno.</p>
+          <footer style="font-size:14px; color:#6B706A">Rodrigo Peña · Socio, Taller Norte SpA</footer>
+        </blockquote>
+        <blockquote style="margin:0; background:linear-gradient(152deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.80) 42%, rgba(231,241,236,0.55) 100%); border:1px solid rgba(255,255,255,0.85); border-radius:20px; backdrop-filter:blur(20px) saturate(1.2); -webkit-backdrop-filter:blur(20px) saturate(1.2); box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 22px 34px -26px rgba(255,255,255,0.9), inset 0 -1px 0 rgba(16,17,16,0.035), 0 1px 2px rgba(16,17,16,0.04), 0 20px 44px rgba(16,17,16,0.09), 0 0 0 1px rgba(16,17,16,0.04); padding:clamp(26px,2.4vw,34px); display:flex; flex-direction:column; gap:14px">
+          <span aria-hidden="true" style="font-family:'Source Serif 4',Georgia,serif; font-size:56px; line-height:0.6; color:#0E5F42; height:34px">“</span>
+          <p style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-size:22px; line-height:1.42; color:#22251F">Con los reportes mensuales por fin entiendo mis números y decido con datos.</p>
+          <footer style="font-size:14px; color:#6B706A">Ignacia Fuentes · Fundadora, Nube Verde</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <section id="contacto" data-screen-label="Contacto" style="max-width:1280px; margin:0 auto; padding:clamp(40px,4.5vw,68px) clamp(20px,4vw,44px); display:flex; flex-wrap:wrap; gap:clamp(28px,4vw,56px); align-items:flex-end">
+    <div style="flex:1 1 400px; min-width:300px; display:flex; flex-direction:column; gap:14px">
+      <span style="font-size:12.5px; font-weight:600; letter-spacing:0.14em; color:#0E5F42">CONTACTO</span>
+      <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(32px,3.8vw,52px); line-height:1.06">Agenda tu diagnóstico gratuito</h2>
+      <p style="margin:0; font-size:17px; color:#4B504A; max-width:46ch; line-height:1.55">Cuéntanos en qué está tu empresa hoy. Revisamos tu situación contable y tributaria, y te proponemos el plan que corresponde — sin compromiso.</p>
+      <div style="display:flex; flex-direction:column; gap:0; border-top:1px solid #EAEAE5; margin-top:2px">
+        <a href="https://wa.me/56984536967" style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:11px 0; font-size:17px; color:#101110; border-bottom:1px solid #EAEAE5" style-hover="color:#0E5F42"><span>+56 9 8453 6967</span><span style="font-size:12.5px; color:#8A8F89; letter-spacing:0.08em">WHATSAPP</span></a>
+        <a href="tel:+56984541044" style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:11px 0; font-size:17px; color:#101110; border-bottom:1px solid #EAEAE5" style-hover="color:#0E5F42"><span>+56 9 8454 1044</span><span style="font-size:12.5px; color:#8A8F89; letter-spacing:0.08em">TELÉFONO</span></a>
+        <a href="mailto:contactomj@mjcontabilidades.com" style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:11px 0; font-size:17px; color:#101110; border-bottom:1px solid #EAEAE5" style-hover="color:#0E5F42"><span>contactomj@mjcontabilidades.com</span><span style="font-size:12.5px; color:#8A8F89; letter-spacing:0.08em">EMAIL</span></a>
+      </div>
+      <div style="position:relative; margin-top:auto">
+        <img src="assets/contacto-duo.png" alt="Javier Galdames y Melisa Cortes, socios de M&amp;J" style="display:block; width:100%; height:auto">
+        <div class="mj-float-card" style="position:absolute; left:-4%; top:22%; width:min(38%,148px); background:rgba(255,255,255,0.62); backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); color:#101110; border:1px solid rgba(255,255,255,0.9); border-radius:18px; padding:13px; box-shadow:0 18px 40px rgba(16,17,16,0.12); display:flex; flex-direction:column; gap:8px; animation:mjFloatA 7.5s ease-in-out infinite">
+          <span style="font-size:9.5px; letter-spacing:0.14em; color:#8A8F89">CRECIMIENTO</span>
+          <svg viewBox="0 0 132 40" style="display:block; width:100%; height:auto" aria-hidden="true">
+            <path d="M3 33 C 22 31, 34 24, 52 25 S 82 18, 98 12 S 118 6, 129 4" fill="none" stroke="#0E5F42" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M3 33 C 22 31, 34 24, 52 25 S 82 18, 98 12 S 118 6, 129 4 L129 40 L3 40 Z" fill="#0E5F42" opacity="0.12"></path>
+            <circle cx="129" cy="4" r="4" fill="#0E5F42"></circle>
+          </svg>
+          <span style="font-family:'Source Serif 4',Georgia,serif; font-size:25px; line-height:1; color:#0E5F42">+32%</span>
+        </div>
+        <div class="mj-float-card" style="position:absolute; right:-5%; bottom:20%; width:min(36%,140px); background:rgba(16,17,16,0.62); backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); color:#FFFFFF; border:1px solid rgba(255,255,255,0.16); border-radius:18px; padding:13px; box-shadow:0 18px 40px rgba(16,17,16,0.22); display:flex; flex-direction:column; gap:8px; animation:mjFloatB 9s ease-in-out infinite 1s">
+          <span style="font-size:9.5px; letter-spacing:0.14em; color:#B9BEB8">CLIENTES</span>
+          <div style="display:flex; align-items:baseline; gap:6px">
+            <span style="font-family:'Source Serif 4',Georgia,serif; font-size:25px; line-height:1">98%</span>
+            <span style="font-size:9.5px; color:#38C48D">renueva</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px">
+            <span style="flex:1; height:5px; background:#38C48D; border-radius:3px"></span>
+            <span style="flex:1; height:5px; background:#38C48D; border-radius:3px"></span>
+            <span style="flex:1; height:5px; background:#38C48D; border-radius:3px"></span>
+            <span style="flex:1; height:5px; background:rgba(255,255,255,0.22); border-radius:3px"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 420px; min-width:300px; max-width:520px; background:#FFFFFF; color:#101110; border:1px solid #EAEAE5; border-radius:22px; box-shadow:0 24px 60px rgba(16,17,16,0.10); padding:clamp(26px,2.6vw,36px)">
+      <sc-if value="{{ enviadoContacto }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; flex-direction:column; gap:18px">
+          <span style="display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:#E7F1EC; color:#0C4B34; border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:600; letter-spacing:0.04em">PASO 2 DE 2</span>
+          <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:30px; line-height:1.12">Elige el horario que te acomode</h2>
+          <p style="margin:0; font-size:15.5px; line-height:1.65; color:#5B605A">Recibimos tus datos. Selecciona un bloque de 30 minutos y te confirmamos por WhatsApp. La reunión es por videollamada, o presencial si estás en Ñuble o Biobío.</p>
+          <div style="border:1px dashed #C6DFD3; border-radius:14px; background:#F4F9F6; padding:26px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center">
+            <span style="font-size:14px; font-weight:600; color:#0C4B34">Aquí se embebe el calendario de agendamiento</span>
+            <span style="font-size:13px; line-height:1.55; color:#6B706A; max-width:38ch">Widget del sitio del cliente. Si el proveedor no permite embeberlo, el botón lleva al calendario externo con UTMs.</span>
+          </div>
+          <a href="{{ urlAgenda }}" style="display:inline-flex; align-items:center; justify-content:center; background:#0E5F42; color:#FFFFFF; padding:16px 26px; border-radius:999px; font-size:15.5px; font-weight:600" style-hover="background:#0A4630; color:#FFFFFF">Ver horarios disponibles <span style="font-size:1.1em; line-height:1">→</span></a>
+          <button type="button" onClick="{{ reiniciarContacto }}" style="background:transparent; border:0; padding:0; align-self:center; font-size:14px; color:#6B706A; font-family:'Instrument Sans',system-ui,sans-serif; cursor:pointer" style-hover="color:#0E5F42">Corregir mis datos</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noEnviadoContacto }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ onSubmitContacto }}" style="display:flex; flex-direction:column; gap:18px">
+        <div style="display:flex; flex-direction:column; gap:7px">
+          <span style="font-size:12.5px; font-weight:600; letter-spacing:0.06em; color:#0C4B34">PASO 1 DE 2</span>
+          <h2 style="margin:0; font-family:'Source Serif 4',Georgia,serif; font-weight:400; font-size:clamp(26px,2.4vw,32px); line-height:1.1">Agenda tu reunión gratuita</h2>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:#5B605A">Cuéntanos lo esencial y en el mismo paso eliges tu horario. Sin costo y sin compromiso.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px">
+          <div style="grid-column:1 / -1; display:flex; flex-direction:column; gap:6px">
+            <label for="mjc-nombre" style="font-size:13px; font-weight:600; color:#41453F">Nombre y apellido</label>
+            <input id="mjc-nombre" name="nombre" type="text" required="required" placeholder="Cómo te llamas" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+          </div>
+          <div style="grid-column:1 / -1; display:flex; flex-direction:column; gap:6px">
+            <label for="mjc-empresa" style="font-size:13px; font-weight:600; color:#41453F">Empresa</label>
+            <input id="mjc-empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+            <label style="display:flex; align-items:center; gap:9px; font-size:14px; color:#5B605A; cursor:pointer; padding-top:2px">
+              <input type="checkbox" name="sinFormalizar" style="width:16px; height:16px; accent-color:#0E5F42">
+              Aún no estoy formalizado
+            </label>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <label for="mjc-email" style="font-size:13px; font-weight:600; color:#41453F">Email</label>
+            <input id="mjc-email" name="email" type="email" required="required" placeholder="tu@correo.cl" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <label for="mjc-whatsapp" style="font-size:13px; font-weight:600; color:#41453F">WhatsApp</label>
+            <input id="mjc-whatsapp" name="whatsapp" type="tel" required="required" placeholder="+56 9 ..." style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+          </div>
+          <sc-if value="{{ camposCalificadores }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <label for="mjc-rubro" style="font-size:13px; font-weight:600; color:#41453F">Rubro</label>
+              <select id="mjc-rubro" name="rubro" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+                <option value="">Selecciona</option>
+                <option value="comercio">Comercio</option>
+                <option value="servicios">Servicios profesionales</option>
+                <option value="construccion">Construcción</option>
+                <option value="transporte">Transporte</option>
+                <option value="agricola">Agrícola o agroindustria</option>
+                <option value="salud">Salud</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <label for="mjc-trab" style="font-size:13px; font-weight:600; color:#41453F">Trabajadores en planilla</label>
+              <select id="mjc-trab" name="trabajadores" style="border:1px solid #DDDED8; border-radius:10px; background:#FFFFFF; padding:13px 14px; font-size:15.5px; font-family:'Instrument Sans',system-ui,sans-serif; color:#101110; outline:none" style-focus="border-color:#0E5F42; box-shadow:0 0 0 3px rgba(14,95,66,0.12)">
+                <option value="">Selecciona</option>
+                <option value="0">Ninguno todavía</option>
+                <option value="1-5">1 a 5</option>
+                <option value="6-15">6 a 15</option>
+                <option value="16-50">16 a 50</option>
+                <option value="50+">Más de 50</option>
+              </select>
+            </div>
+          </sc-if>
+        </div>
+        <button type="submit" style="background:#0E5F42; color:#FFFFFF; border:0; border-radius:999px; padding:17px 24px; font-size:15.5px; font-weight:600; font-family:'Instrument Sans',system-ui,sans-serif; cursor:pointer" style-hover="background:#0A4630">{{ textoCTA }}</button>
+        <p style="margin:0; font-size:12.5px; line-height:1.6; color:#8A8F89">Al enviar verás de inmediato los horarios disponibles. No cotizamos por aquí: primero conversamos para entender tu empresa.</p>
+      </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer data-screen-label="Footer" style="background:#101110; color:#9AA09A">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(40px,5vw,64px) clamp(20px,4vw,44px); display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; justify-content:space-between">
+      <div style="display:flex; flex-direction:column; gap:10px; max-width:320px">
+        <span style="font-family:'Source Serif 4',Georgia,serif; font-size:25px; line-height:1.2; color:#FFFFFF">M&amp;J Contabilidades<br>y Finanzas</span>
+        <span style="font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-size:17px; color:#8A8F89">Tu apoyo administrativo</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:15px">
+        <a href="#servicios" style="color:#9AA09A" style-hover="color:#FFFFFF">Servicios</a>
+        <a href="#planes" style="color:#9AA09A" style-hover="color:#FFFFFF">Planes</a>
+        <a href="#nosotros" style="color:#9AA09A" style-hover="color:#FFFFFF">Nosotros</a>
+        <a href="#contacto" style="color:#9AA09A" style-hover="color:#FFFFFF">Contacto</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:15px">
+        <a href="https://www.mjcontabilidades.com" style="color:#9AA09A" style-hover="color:#FFFFFF">www.mjcontabilidades.com</a>
+        <a href="mailto:contactomj@mjcontabilidades.com" style="color:#9AA09A" style-hover="color:#FFFFFF">contactomj@mjcontabilidades.com</a>
+        <span>+56 9 8453 6967 · +56 9 8454 1044</span>
+      </div>
+    </div>
+    <div style="border-top:1px solid #262925">
+      <div style="max-width:1280px; margin:0 auto; padding:18px clamp(20px,4vw,44px); font-size:13px; color:#6B706A">© 2026 M&amp;J Contabilidades y Finanzas. Santiago, Chile.</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;mostrarPrecios&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;mostrarTestimonios&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;camposCalificadores&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Formulario&quot;},&quot;textoCTA&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ver horarios disponibles&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Formulario&quot;},&quot;textoBoton&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Solicitar diagnóstico gratuito&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Formulario&quot;},&quot;urlAgenda&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#agenda&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Formulario&quot;}}">
+class Component extends DCLogic {
+  state = { enviado: false };
+  componentDidMount() {
+    const root = document.querySelector('x-dc') || document.body;
+    const targets = new Set();
+    root.querySelectorAll('section, header + section, section > div > div, article, blockquote').forEach(el => {
+      if (el.closest('#mj-hero-cards') || el.tagName === 'ARTICLE' || el.tagName === 'BLOCKQUOTE') targets.add(el);
+    });
+    root.querySelectorAll('section > div > *').forEach(el => targets.add(el));
+    const list = [...targets].filter(el => el.getBoundingClientRect().height > 40);
+    list.forEach(el => el.classList.add('mj-reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const siblings = [...(el.parentElement ? el.parentElement.children : [])];
+        el.style.transitionDelay = Math.min(siblings.indexOf(el), 4) * 80 + 'ms';
+        el.classList.add('mj-in');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    list.forEach(el => io.observe(el));
+    this._io = io;
+    const lumOf = (el) => {
+      let node = el;
+      while (node && node !== document.documentElement) {
+        const c = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+        if (c && (c.length < 4 || parseFloat(c[3]) > 0.5)) {
+          return (0.299 * +c[0] + 0.587 * +c[1] + 0.114 * +c[2]) / 255;
+        }
+        node = node.parentElement;
+      }
+      return 1;
+    };
+    root.querySelectorAll('article, blockquote').forEach(el => {
+      el.classList.add('mj-hover');
+      el.classList.add(lumOf(el) > 0.5 ? 'mj-hover-light' : 'mj-hover-dark');
+    });
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+  renderVals() {
+    return {
+      enviado: this.state.enviado,
+      noEnviado: !this.state.enviado,
+      mostrarTestimonios: this.props.mostrarTestimonios ?? true,
+      mostrarPrecios: this.props.mostrarPrecios ?? true,
+      textoBoton: this.props.textoBoton ?? "Solicitar diagnóstico gratuito",
+      onSubmitContacto: (e) => { e.preventDefault(); this.setState({ enviadoContacto: true }); },
+      enviadoContacto: !!this.state.enviadoContacto,
+      noEnviadoContacto: !this.state.enviadoContacto,
+      reiniciarContacto: () => this.setState({ enviadoContacto: false }),
+      camposCalificadores: this.props.camposCalificadores ?? true,
+      textoCTA: this.props.textoCTA ?? "Ver horarios disponibles",
+      urlAgenda: this.props.urlAgenda ?? "#agenda",
+      onSubmit: (e) => { e.preventDefault(); this.setState({ enviado: true }); },
+      reiniciar: () => this.setState({ enviado: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
